@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieX | Avengers Doomsday</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    background: #101010;
+    border-bottom: 1px solid #252525;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff8c00;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff8c00;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 300px;
+    padding: 70px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.95)
+        ),
+        url("assets/images/Doomsday_cover.jpg");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    color: #ff8c00;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #ff8c00;
+}
+
+.hero p {
+    color: #ccc;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 60px 25px;
+}
+
+
+/* =========================
+   MOVIE DETAILS
+========================= */
+
+.movie-details {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+
+    border-radius: 12px;
+    border: 1px solid #333;
+
+    box-shadow: 0 15px 40px rgba(255, 140, 0, 0.12);
+}
+
+.movie-label {
+    color: #ff8c00;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.movie-info h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 10px 0;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.movie-meta span {
+    background: #1d1d1d;
+    border: 1px solid #333;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #ffb347;
+}
+
+.movie-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.movie-info p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   MOVIE BUTTONS
+========================= */
+
+.movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.watch-btn,
+.back-btn {
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.watch-btn {
+    background: #ff8c00;
+    color: #111;
+}
+
+.watch-btn:hover {
+    background: #ffad33;
+    transform: translateY(-3px);
+}
+
+.back-btn {
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+}
+
+.back-btn:hover {
+    background: #333;
+}
+
+
+/* =========================
+   MEDIA SECTIONS
+========================= */
+
+.media-section {
+    margin-top: 75px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #ff8c00;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.section-title h2 {
+    font-size: 25px;
+}
+
+
+/* =========================
+   VIDEO PLAYER
+========================= */
+
+.video-container {
+    width: 100%;
+    background: #111;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #292929;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    max-height: 550px;
+    border-radius: 8px;
+    background: black;
+}
+
+
+/* =========================
+   AUDIO PLAYER
+========================= */
+
+.audio-container {
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.audio-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.music-icon {
+    width: 55px;
+    height: 55px;
+    background: #ff8c00;
+    color: #111;
+    border-radius: 10px;
+
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+
+.audio-info h3 {
+    font-size: 17px;
+}
+
+.audio-info p {
+    color: #999;
+    font-size: 13px;
+}
+
+audio {
+    width: min(100%, 350px);
+}
+
+
+/* =========================
+   DOWNLOAD SECTION
+========================= */
+
+.download-section {
+    background: linear-gradient(135deg, #201307, #15100b);
+    border: 1px solid #70400d;
+
+    border-radius: 15px;
+    text-align: center;
+
+    padding: 45px 20px;
+    margin-top: 75px;
+}
+
+.download-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.download-section p {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+.download-btn {
+    display: inline-block;
+
+    background: #ff8c00;
+    color: #111;
+
+    padding: 14px 30px;
+    border-radius: 7px;
+
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #ffb347;
+    transform: translateY(-3px);
+}
+
+.download-section small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #101010;
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+footer > p {
+    color: #999;
+    margin: 10px 0 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0 30px;
+}
+
+.footer-links a {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #ff8c00;
+}
+
+.copyright {
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .movie-details {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .poster {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .poster img {
+        height: auto;
+        max-height: 480px;
+    }
+
+    .movie-info {
+        text-align: center;
+    }
+
+    .movie-meta,
+    .movie-actions {
+        justify-content: center;
+    }
+
+    .audio-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    audio {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 250px;
+        padding: 45px 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 40px 15px;
+    }
+
+    .movie-info h2 {
+        font-size: 30px;
+    }
+
+    .movie-info p {
+        font-size: 14px;
+    }
+
+    .section-title h2 {
+        font-size: 20px;
+    }
+
+    .media-section {
+        margin-top: 50px;
+    }
+
+    .audio-container {
+        padding: 18px;
+    }
+
+    .download-section {
+        padding: 35px 15px;
+        margin-top: 50px;
+    }
+
+    .download-section h2 {
+        font-size: 23px;
+    }
+
+    .watch-btn,
+    .back-btn {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+}
+
+
+</style>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Movie<span>X</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">MOVIEX ORIGINAL COLLECTION</span>
+
+            <h1>Welcome to <span>MovieX</span></h1>
+
+            <p>
+                Home of Unlimited Movies.
+                Experience entertainment without limits.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOVIE DETAILS -->
+    <main class="container">
+
+        <section class="movie-details">
+
+            <!-- MOVIE POSTER -->
+            <div class="poster">
+                <img
+                    src="assets/images/Doomsday_cover.jpg"
+                    alt="Avengers Doomsday Movie Poster">
+            </div>
+
+
+            <!-- MOVIE INFORMATION -->
+            <div class="movie-info">
+
+                <span class="movie-label">FEATURED MOVIE</span>
+
+                <h2>Avengers: Doomsday</h2>
+
+                <div class="movie-meta">
+                    <span>2026</span>
+                    <span>Action</span>
+                    <span>Sci-Fi</span>
+                    <span>Marvel Studios</span>
+                </div>
+
+                <h3>About This Movie</h3>
+
+                <p>
+                    Avengers: Doomsday is an upcoming Marvel Studios
+                    superhero film scheduled for theatrical release
+                    on December 18, 2026.
+                </p>
+
+                <p>
+                    Directed by Anthony and Joe Russo, the film
+                    features Robert Downey Jr. as Doctor Doom
+                    alongside heroes from multiple universes.
+                </p>
+
+                <div class="movie-actions">
+                    <a href="#trailer" class="watch-btn">
+                        ▶ Watch Trailer
+                    </a>
+
+                    <a href="index.html" class="back-btn">
+                        ← Back Home
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIDEO SECTION -->
+        <section class="media-section" id="trailer">
+
+            <div class="section-title">
+                <span>01</span>
+                <h2>Watch Movie Trailer</h2>
+            </div>
+
+            <div class="video-container">
+
+                <video controls preload="metadata">
+                    <source
+                        src="assets/video/sololeveling.mp4.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+                </video>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUDIO SECTION -->
+        <section class="media-section">
+
+            <div class="section-title">
+                <span>02</span>
+                <h2>Movie Soundtrack</h2>
+            </div>
+
+            <div class="audio-container">
+
+                <div class="audio-info">
+                    <div class="music-icon">♫</div>
+
+                    <div>
+                        <h3>Avengers Soundtrack</h3>
+                        <p>Official Theme Music</p>
+                    </div>
+                </div>
+
+                <audio controls preload="metadata">
+                    <source
+                        src="assets/audio/DapeFury_-_AVENGERS_DOOMSDAY_Official_Theme_Cast_Reveal_Music_(mp3.pm).mp3"
+                        type="audio/mpeg">
+
+                    Your browser does not support audio playback.
+                </audio>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOWNLOAD SECTION -->
+        <section class="download-section">
+
+            <h2>Ready for the Experience?</h2>
+
+            <p>
+                Get your movie file and enjoy your entertainment.
+            </p>
+
+            <a href="assets/video/sololeveling.mp4.mp4"
+               download
+               class="download-btn">
+
+                ↓ Download Now
+
+            </a>
+
+            <small>
+                Please ensure you have permission to download
+                and distribute the media.
+            </small>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="index.html" class="logo">
+            Movie<span>X</span>
+        </a>
+
+        <p>Your Home of Unlimited Entertainment.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 MovieX. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
